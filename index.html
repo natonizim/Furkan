@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Furkan - VAK VAK!</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: url('https://i.imgur.com/zAx9bU0.jpeg'); /* ÖRDEK FOTOĞRAFI */
+        background-size: cover;
+        background-position: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    #text {
+        font-size: 110px;
+        font-weight: 900;
+        color: pink;
+        cursor: pointer;
+        text-shadow: 0 0 35px rgb(255,120,200), 0 0 60px pink;
+        animation: glow 2s infinite alternate;
+        user-select:none;
+    }
+
+    @keyframes glow {
+        from { transform: scale(1); opacity: 0.9; }
+        to   { transform: scale(1.08); opacity: 1; }
+    }
+
+    .vak {
+        position: absolute;
+        font-size: 45px;
+        font-weight: bold;
+        color: #ff3fa5;
+        text-shadow: 0 0 10px white;
+        animation: fly 1.2s ease-out forwards;
+    }
+
+    @keyframes fly {
+        from { transform: translateY(0) scale(1); opacity:1; }
+        to   { transform: translateY(-200px) scale(1.6); opacity:0; }
+    }
+</style>
+</head>
+<body>
+
+<div id="text" onclick="vak()">Furkan</div>
+
+<audio id="duckSound" src="https://www.myinstants.com/media/sounds/quack.mp3"></audio>
+
+<script>
+function vak(){
+    document.getElementById("duckSound").play();
+
+    const yaz = document.createElement("div");
+    yaz.textContent = "VAK VAK!";
+    yaz.className = "vak";
+    yaz.style.left = Math.random()*70 + "vw";
+    yaz.style.top = Math.random()*70 + "vh";
+    document.body.appendChild(yaz);
+
+    setTimeout(()=> yaz.remove(), 1300);
+}
+</script>
+
+</body>
+</html>
